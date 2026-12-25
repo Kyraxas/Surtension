@@ -3,6 +3,7 @@
 // sait qui joue en ce moment, et fait passer la coop quand deux box ne peuvent pas se joindre directement.
 // Privé : il faut le code pour devenir membre, puis chaque PC a sa propre clé. Porte fermée, le code ne suffit plus.
 import { DurableObject } from "cloudflare:workers";
+import ESSAI from "./essai.js";
 
 const TAILLE_MAX = 1_800_000;   // octets par sauvegarde compressée
 const PARTIES_MAX = 40;         // garde-fou contre les abus
@@ -25,7 +26,8 @@ export default {
   async fetch(req, env) {
     const u = new URL(req.url);
     if (u.pathname === "/") return json({ service: "surtension-partage", version: 1 });
-    const m = u.pathname.match(/^\/v1\/(creer|rejoindre|membres|porte|exclure|gerant|etat|entrer|battement|envoyer|sauvegarde|historique|sortir|relais)$/);
+    if (u.pathname === "/essai") return new Response(ESSAI, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+    const m = u.pathname.match(/^\/v1\/(creer|rejoindre|membres|porte|exclure|gerant|supprimer|etat|entrer|battement|envoyer|sauvegarde|historique|sortir|relais)$/);
     if (!m) return erreur("inconnu", 404);
     const code = (req.headers.get("x-code") ?? u.searchParams.get("code") ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (!CODE.test(code)) return erreur("code", 400);
@@ -36,6 +38,7 @@ export default {
       const r = await env.PARTIES.getByName("registre").inscrire(e);
       if (!r) return erreur("plein", 507);
     }
+    if (m[1] === "supprimer") req = new Request(req, { headers: { ...Object.fromEntries(req.headers), "x-empreinte": e } });
     const h = new Headers(req.headers); h.set("x-ip", req.headers.get("cf-connecting-ip") ?? ""); h.set("x-qui", await empreinte(code + cle));
     return env.PARTIES.getByName(e).fetch(new Request("https://partie/" + m[1] + u.search, { method: req.method, headers: h, body: req.body, duplex: "half" }));
   },
@@ -60,6 +63,8 @@ export class Partie extends DurableObject {
     if (!(e in l) && Object.keys(l).length >= PARTIES_MAX) return false;
     l[e] = t; this.ecrire("liste", l); return true;
   }
+
+  async rayer(e) { const l = this.lire("liste", {}); delete l[e]; this.ecrire("liste", l); }
 
   // ---- partie
   verrou() { const v = this.lire("verrou"); return v && Date.now() - v.vu < VERROU ? v : null; }
@@ -99,6 +104,12 @@ export class Partie extends DurableObject {
       if (mb[k].createur) return erreur("createur", 403);
       delete mb[k]; this.ecrire("membres", mb); const v = this.lire("verrou"); if (v?.qui === k) { this.ecrire("verrou", null); this.fermerRelais("exclu"); }
       for (const w of this.ctx.getWebSockets("m" + k.slice(0, 12))) try { w.close(4003, "exclu"); } catch {}
+      return json({ ok: true });
+    }
+    if (a === "supprimer") { // le créateur efface sa ferme, sauvegardes comprises
+      if (req.method !== "POST" || !mb[qui].createur) return erreur("createur", 403);
+      this.fermerRelais("fin"); await this.ctx.storage.deleteAll(); await this.env.PARTIES.getByName("registre").rayer(req.headers.get("x-empreinte") ?? "");
+      this.ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS infos (k TEXT PRIMARY KEY, v TEXT)"); this.sql.exec("CREATE TABLE IF NOT EXISTS sauvegardes (version INTEGER PRIMARY KEY, date INTEGER, par TEXT, resume TEXT, jeu TEXT, donnees BLOB)");
       return json({ ok: true });
     }
     if (a === "relais") return this.brancher(req, u, qui);
