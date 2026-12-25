@@ -6,7 +6,7 @@ Un jeu de gestion en 3D, seul ou en coop jusqu'à 4 : produis ton courant, monte
 
 ## Installer
 
-1. Télécharge **[Surtension-Windows.zip](https://github.com/Kyraxas/Surtension/releases/latest/download/Surtension-Windows.zip)**.
+1. Télécharge **[Surtension-Windows.zip](https://github.com/Kyraxas/Surtension/raw/jeu/Surtension-Windows.zip)**.
 2. Fais un clic droit dessus, puis « Extraire tout ».
 3. Lance `Surtension.exe` et choisis où installer le jeu (160 Mo).
 
