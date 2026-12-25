@@ -14,4 +14,8 @@ Le lanceur met ensuite le jeu à jour tout seul.
 
 Si Windows affiche « Windows a protégé votre ordinateur », c'est parce que le jeu n'est pas signé : clique sur « Informations complémentaires », puis « Exécuter quand même ».
 
+## Jouer à plusieurs
+
+Menu « Partie partagée » : la ferme est gardée en ligne, chacun la reprend quand il veut, même si les autres sont absents. Celui qui la crée donne un code secret à ses amis, qui l'entrent une seule fois. Le serveur est dans le dossier `serveur`.
+
 Moteur Godot (licence MIT), police Barlow (licence OFL). Tout le reste a été créé pour ce jeu.
