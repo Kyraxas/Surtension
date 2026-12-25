@@ -4,11 +4,7 @@ Ce petit serveur garde les fermes partagées en ligne, dit qui est en train de j
 
 ## L'installer
 
-[![Installer sur Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Kyraxas/Surtension/tree/main/serveur)
-
-1. Clique sur le bouton et connecte-toi à Cloudflare.
-2. Garde les réglages proposés, puis valide.
-3. À la fin, Cloudflare affiche une adresse qui finit par `workers.dev`. C'est elle que le jeu utilise.
+Le dépôt est relié à Cloudflare : chaque changement de la branche `main` réinstalle le serveur tout seul, d'après `wrangler.jsonc`.
 
 ## Ce qui est gardé
 

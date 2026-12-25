@@ -1,9 +1,0 @@
-{
-  // Serveur des parties partagées de Surtension. Fonctionne avec l'offre gratuite de Cloudflare Workers.
-  "name": "surtension-partage",
-  "main": "src/index.js",
-  "compatibility_date": "2026-01-01",
-  "durable_objects": { "bindings": [{ "name": "PARTIES", "class_name": "Partie" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Partie"] }],
-  "observability": { "enabled": false }
-}
