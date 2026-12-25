@@ -1,0 +1,24 @@
+{
+ "version": "1.4.1",
+ "date": "2026-12-26",
+ "fichiers": [
+  {
+   "nom": "Surtension-jeu.exe",
+   "taille": 104550912,
+   "sha256": "8ba9c2330a41db083a53d358d7b1b6ed83e9115a0ede978dba39ffb5795cb368",
+   "systeme": "windows",
+   "paquet": {
+    "chemin": "moteur/8ba9c2330a41.zip",
+    "taille": 35831721,
+    "sha256": "a9dae09815be89c7f2099ba04c5fd25eb295aeefdd028416ecb6551badccc515"
+   }
+  },
+  {
+   "nom": "Surtension-jeu.pck",
+   "taille": 56392188,
+   "sha256": "55fe0ac17aefc1d361854551314c4b803c24b56d363db139361f85820da5f3f9",
+   "systeme": "windows",
+   "chemin": "1.4.1/Surtension-jeu.pck"
+  }
+ ]
+}
