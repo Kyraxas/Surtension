@@ -26,6 +26,7 @@ export default {
   async fetch(req, env) {
     const u = new URL(req.url);
     if (u.pathname === "/") return json({ service: "surtension-partage", version: 1 });
+    if (u.pathname === "/echo" && req.headers.get("upgrade") === "websocket") { const [c, w] = Object.values(new WebSocketPair()); w.accept(); w.addEventListener("message", (m) => w.send(m.data)); return new Response(null, { status: 101, webSocket: c }); }
     if (u.pathname === "/essai") return new Response(ESSAI, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
     const m = u.pathname.match(/^\/v1\/(creer|rejoindre|membres|porte|exclure|gerant|supprimer|etat|entrer|battement|envoyer|sauvegarde|historique|sortir|relais)$/);
     if (!m) return erreur("inconnu", 404);
